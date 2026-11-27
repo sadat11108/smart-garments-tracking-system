@@ -1,4 +1,3 @@
-<CodeBlock language="gitignore" editable>
 node_modules/
 .env
 .env.*
@@ -12,4 +11,3 @@ coverage/
 .DS_Store
 Thumbs.db
 *.log
-</CodeBlock>
