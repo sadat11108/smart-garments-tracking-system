@@ -112,7 +112,7 @@ async function start() {
   } catch (err) {
     console.error('[startup] Database initialisation failed:', err.message);
   }
-  app.listen(PORT, () => console.log([server] Smart Garments running on port ${PORT}));
+  app.listen(PORT, () => console.log('[server] Smart Garments running on port ' + PORT));
 }
 
 
