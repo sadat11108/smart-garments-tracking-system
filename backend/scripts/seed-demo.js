@@ -64,11 +64,11 @@ async function seedDemo() {
       await q('INSERT INTO users (full_name, email, password_hash, role, buyer_id) VALUES (?,?,?,?,?)',
         [name, email, hash, role, buyerId || null]);
     }
-    await user('Rahim Uddin', 'staff@demo.local', 'STAFF');
-    await user('Karim Hossain', 'staff2@demo.local', 'STAFF');
-    await user('Ayesha Rahman', 'buyer1@demo.local', 'BUYER', B.north);
-    await user('Tanvir Hasan', 'buyer2@demo.local', 'BUYER', B.blue);
-    await user('Nusrat Jahan', 'buyer3@demo.local', 'BUYER', B.green);
+    await user('Rahim Uddin', 'staff@gmail.com', 'STAFF');
+    await user('Karim Hossain', 'staff2@gmail.com', 'STAFF');
+    await user('Ayesha Rahman', 'buyer1@gmail.com', 'BUYER', B.north);
+    await user('Tanvir Hasan', 'buyer2@gmail.com', 'BUYER', B.blue);
+    await user('Nusrat Jahan', 'buyer3@gmail.com', 'BUYER', B.green);
 
 
     // ---------- Products ----------
@@ -178,7 +178,7 @@ async function seedDemo() {
     }
 
 
-    const staff = (await one("SELECT id FROM users WHERE email = 'staff@demo.local'")).id;
+    const staff = (await one("SELECT id FROM users WHERE email = 'staff@gmail.com'")).id;
 
 
     // 1. In production, on track
@@ -253,7 +253,7 @@ async function seedDemo() {
 
 
   console.log('[demo] Demo data added: 3 buyers, 5 products, 8 orders, 7 materials, capacity and calendar.');
-  console.log('[demo] Demo logins (password ' + demoPassword + '): staff@demo.local, staff2@demo.local, buyer1@demo.local, buyer2@demo.local, buyer3@demo.local');
+  console.log('[demo] Demo logins (password ' + demoPassword + '): staff@gmail.com, staff2@gmail.com, buyer1@gmail.com, buyer2@gmail.com, buyer3@gmail.com');
   return true;
 }
 
