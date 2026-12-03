@@ -5,7 +5,7 @@
 
 -- Select the Railway-created database before running this script.
 
--- 1. USERS
+-- 1. USERS 01621586331
 CREATE TABLE users (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(150) NOT NULL,
