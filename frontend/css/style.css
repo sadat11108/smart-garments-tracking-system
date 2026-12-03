@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Smart Garments: design tokens and base styles
+   All colours, spacing and radii live here as CSS variables.
+   ========================================================================== */
+:root {
+  /* Brand */
+  --color-primary: #1d4e89;
+  --color-primary-hover: #173f70;
+  --color-primary-soft: #e6eef8;
+  --color-secondary: #0f766e;
+  --color-secondary-soft: #e0f2ef;
+
+  /* Surfaces */
+  --color-page: #f4f6f9;
+  --color-card: #ffffff;
+  --color-sidebar: #13233a;
+  --color-sidebar-text: #c8d3e3;
+  --color-sidebar-active: #1f3a5f;
+
+  /* Text and borders */
+  --color-text: #1b2533;
+  --color-text-muted: #5b6878;
+  --color-border: #dde3ea;
+  --color-border-strong: #c3ccd7;
+
+  /* States */
+  --color-success: #15803d;
+  --color-success-soft: #e3f5e9;
+  --color-warning: #a16207;
+  --color-warning-soft: #fdf3d8;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-info: #1d6fb8;
+  --color-info-soft: #e5f1fb;
+  --color-neutral: #4b5563;
+  --color-neutral-soft: #eef0f3;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.16);
+
+  /* Typography */
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  --sidebar-width: 240px;
+  --header-height: 64px;
+  --focus-ring: 0 0 0 3px rgba(29, 78, 137, 0.35);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-page);
+}
+
+h1, h2, h3, h4 { margin: 0 0 var(--space-3); line-height: 1.25; font-weight: 650; }
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+p { margin: 0 0 var(--space-3); }
+
+a { color: var(--color-primary); }
+a:hover { color: var(--color-primary-hover); }
+
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+
+.muted { color: var(--color-text-muted); }
+.small { font-size: var(--text-sm); }
+.xsmall { font-size: var(--text-xs); }
+.mono { font-family: var(--font-mono); }
+.nowrap { white-space: nowrap; }
+.text-right { text-align: right; }
+.strong { font-weight: 650; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: var(--space-4); top: -48px;
+  background: var(--color-primary); color: #fff;
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+  z-index: 100; text-decoration: none;
+}
+.skip-link:focus { top: var(--space-4); color: #fff; }
+
+[hidden] { display: none !important; }

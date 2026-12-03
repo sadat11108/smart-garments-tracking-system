@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Smart Garments</title>
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-aside" aria-label="About the system">
+      <div>
+        <p class="auth-kicker">Smart Garments</p>
+        <h2>Orders, production and delivery in one place.</h2>
+        <ul>
+          <li>Track every order from confirmation to delivery</li>
+          <li>Record daily production and see what is left</li>
+          <li>Watch raw material stock and low-stock warnings</li>
+          <li>Check delivery dates against real factory capacity</li>
+        </ul>
+      </div>
+      <p class="auth-note">Buyers can sign in here to follow their own orders.</p>
+    </section>
+
+    <main class="auth-main" id="content">
+      <div class="auth-card">
+        <a class="brand" href="/login.html">
+          <span class="brand-mark" id="brand-mark"></span>
+          <span class="brand-text">
+            <span class="brand-name">Smart Garments</span>
+            <span class="brand-sub">Order &amp; Production Tracking</span>
+          </span>
+        </a>
+        <h1>Sign in</h1>
+        <p class="muted">Use the email and password given to you by the factory.</p>
+
+        <div id="login-error" aria-live="assertive"></div>
+
+        <form id="login-form" class="form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="username" required aria-describedby="email-error">
+            <span class="error-text" id="email-error"></span>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-group">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="password-error">
+              <button class="btn" type="button" id="toggle-password" aria-controls="password" aria-pressed="false">Show</button>
+            </div>
+            <span class="error-text" id="password-error"></span>
+          </div>
+          <button class="btn btn-primary" type="submit" id="login-btn">Sign in</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
