@@ -1,0 +1,16 @@
+{
+  "name": "smart-garments-tracking-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Garments Order & Production Tracking System (monorepo: frontend + backend + database)",
+  "scripts": {
+    "postinstall": "npm install --prefix backend --omit=dev",
+    "start": "node backend/server.js",
+    "dev": "npm run dev --prefix backend",
+    "seed:demo": "node backend/scripts/seed-demo.js",
+    "reset:manager": "node backend/scripts/reset-manager.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
