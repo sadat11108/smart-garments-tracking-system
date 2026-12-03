@@ -4,6 +4,7 @@
 // and with plain DB_HOST/DB_USER/... variables for local development.
 const mysql = require('mysql2/promise');
 
+
 function buildConfig() {
   const common = {
     waitForConnections: true,
@@ -14,6 +15,7 @@ function buildConfig() {
     timezone: 'Z',
     charset: 'utf8mb4'
   };
+
 
   const url = process.env.MYSQL_URL || process.env.DATABASE_URL;
   if (url) {
@@ -28,6 +30,7 @@ function buildConfig() {
     };
   }
 
+
   return {
     ...common,
     host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
@@ -38,14 +41,29 @@ function buildConfig() {
   };
 }
 
-const config = buildConfig();
+
+// MySQL 8 uses caching_sha2_password. Without TLS, the driver must fetch the
+// server's RSA key, which newer mysql2 versions block by default. Railway's
+// private network (*.railway.internal) is already encrypted end to end, so
+// allowing key retrieval there is safe. Elsewhere it is opt-in through
+// DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true.
+function withAuthOptions(cfg) {
+  const privateRailway = /\.railway\.internal$/i.test(cfg.host || '');
+  const optIn = String(process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL || '').toLowerCase() === 'true';
+  return { ...cfg, allowPublicKeyRetrieval: privateRailway || optIn };
+}
+
+
+const config = withAuthOptions(buildConfig());
 const pool = mysql.createPool(config);
+
 
 // Store and read TIMESTAMP values in UTC on every connection, so the
 // browser can convert them to local time correctly.
 pool.pool.on('connection', (conn) => {
   conn.query("SET time_zone = '+00:00'");
 });
+
 
 // Run a function inside a transaction. The callback receives a connection.
 async function withTransaction(fn) {
@@ -62,5 +80,6 @@ async function withTransaction(fn) {
     conn.release();
   }
 }
+
 
 module.exports = { pool, config, withTransaction };
